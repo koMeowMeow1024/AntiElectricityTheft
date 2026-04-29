@@ -1,6 +1,7 @@
 package com.ruoyi.antitheft.mapper;
 
 import com.ruoyi.antitheft.domain.UserInfo;
+import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
 
@@ -9,6 +10,7 @@ import java.util.List;
  *
  * @author ruoyi
  */
+@Mapper
 public interface UserInfoMapper {
     /**
      * 根据 ID 查询用户
