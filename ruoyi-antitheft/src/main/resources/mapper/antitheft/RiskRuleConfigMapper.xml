@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.antitheft.mapper.RiskRuleConfigMapper">
+
+    <resultMap id="RiskRuleConfigResult" type="RiskRuleConfig">
+        <id property="id" column="id"/>
+        <result property="ruleCode" column="rule_code"/>
+        <result property="ruleName" column="rule_name"/>
+        <result property="userType" column="user_type"/>
+        <result property="meterType" column="meter_type"/>
+        <result property="ruleCategory" column="rule_category"/>
+        <result property="ruleScore" column="rule_score"/>
+        <result property="riskLevel" column="risk_level"/>
+        <result property="enabled" column="enabled"/>
+        <result property="conditionText" column="condition_text"/>
+        <result property="thresholdJson" column="threshold_json"/>
+        <result property="suggestion" column="suggestion"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectRiskRuleConfigVo">
+        select id, rule_code, rule_name, user_type, meter_type, rule_category, rule_score, risk_level,
+               enabled, condition_text, threshold_json, suggestion, create_time, update_time
+        from risk_rule_config
+    </sql>
+
+    <select id="selectRiskRuleConfigById" parameterType="Long" resultMap="RiskRuleConfigResult">
+        <include refid="selectRiskRuleConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectRiskRuleConfigList" parameterType="RiskRuleConfig" resultMap="RiskRuleConfigResult">
+        <include refid="selectRiskRuleConfigVo"/>
+        <where>
+            <if test="ruleCode != null and ruleCode != ''">
+                and rule_code like concat('%', #{ruleCode}, '%')
+            </if>
+            <if test="ruleName != null and ruleName != ''">
+                and rule_name like concat('%', #{ruleName}, '%')
+            </if>
+            <if test="userType != null and userType != ''">
+                and user_type = #{userType}
+            </if>
+            <if test="meterType != null and meterType != ''">
+                and meter_type = #{meterType}
+            </if>
+            <if test="ruleCategory != null and ruleCategory != ''">
+                and rule_category = #{ruleCategory}
+            </if>
+            <if test="riskLevel != null and riskLevel != ''">
+                and risk_level = #{riskLevel}
+            </if>
+            <if test="enabled != null">
+                and enabled = #{enabled}
+            </if>
+            <if test="params.beginTime != null and params.beginTime != ''">
+                and date_format(create_time, '%Y%m%d') &gt;= date_format(#{params.beginTime}, '%Y%m%d')
+            </if>
+            <if test="params.endTime != null and params.endTime != ''">
+                and date_format(create_time, '%Y%m%d') &lt;= date_format(#{params.endTime}, '%Y%m%d')
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectRiskRuleConfigByRuleCode" parameterType="String" resultMap="RiskRuleConfigResult">
+        <include refid="selectRiskRuleConfigVo"/>
+        where rule_code = #{ruleCode}
+        limit 1
+    </select>
+
+    <select id="selectEnabledRiskRuleConfigList" resultMap="RiskRuleConfigResult">
+        <include refid="selectRiskRuleConfigVo"/>
+        <where>
+            and enabled = 1
+            <if test="userType != null and userType != ''">
+                and (user_type = #{userType} or user_type = 'ALL')
+            </if>
+            <if test="meterType != null and meterType != ''">
+                and (meter_type = #{meterType} or meter_type = 'ALL')
+            </if>
+        </where>
+        order by rule_code asc, id asc
+    </select>
+
+    <insert id="insertRiskRuleConfig" parameterType="RiskRuleConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into risk_rule_config (
+            <if test="ruleCode != null and ruleCode != ''">rule_code,</if>
+            <if test="ruleName != null and ruleName != ''">rule_name,</if>
+            <if test="userType != null and userType != ''">user_type,</if>
+            <if test="meterType != null and meterType != ''">meter_type,</if>
+            <if test="ruleCategory != null and ruleCategory != ''">rule_category,</if>
+            <if test="ruleScore != null">rule_score,</if>
+            <if test="riskLevel != null and riskLevel != ''">risk_level,</if>
+            <if test="enabled != null">enabled,</if>
+            <if test="conditionText != null and conditionText != ''">condition_text,</if>
+            <if test="thresholdJson != null and thresholdJson != ''">threshold_json,</if>
+            <if test="suggestion != null and suggestion != ''">suggestion,</if>
+            create_time
+        ) values (
+            <if test="ruleCode != null and ruleCode != ''">#{ruleCode},</if>
+            <if test="ruleName != null and ruleName != ''">#{ruleName},</if>
+            <if test="userType != null and userType != ''">#{userType},</if>
+            <if test="meterType != null and meterType != ''">#{meterType},</if>
+            <if test="ruleCategory != null and ruleCategory != ''">#{ruleCategory},</if>
+            <if test="ruleScore != null">#{ruleScore},</if>
+            <if test="riskLevel != null and riskLevel != ''">#{riskLevel},</if>
+            <if test="enabled != null">#{enabled},</if>
+            <if test="conditionText != null and conditionText != ''">#{conditionText},</if>
+            <if test="thresholdJson != null and thresholdJson != ''">#{thresholdJson},</if>
+            <if test="suggestion != null and suggestion != ''">#{suggestion},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateRiskRuleConfig" parameterType="RiskRuleConfig">
+        update risk_rule_config
+        <set>
+            <if test="ruleCode != null and ruleCode != ''">rule_code = #{ruleCode},</if>
+            <if test="ruleName != null and ruleName != ''">rule_name = #{ruleName},</if>
+            <if test="userType != null and userType != ''">user_type = #{userType},</if>
+            <if test="meterType != null and meterType != ''">meter_type = #{meterType},</if>
+            <if test="ruleCategory != null and ruleCategory != ''">rule_category = #{ruleCategory},</if>
+            <if test="ruleScore != null">rule_score = #{ruleScore},</if>
+            <if test="riskLevel != null">risk_level = #{riskLevel},</if>
+            <if test="enabled != null">enabled = #{enabled},</if>
+            <if test="conditionText != null">condition_text = #{conditionText},</if>
+            <if test="thresholdJson != null">threshold_json = #{thresholdJson},</if>
+            <if test="suggestion != null">suggestion = #{suggestion},</if>
+            update_time = sysdate()
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRiskRuleConfigById" parameterType="Long">
+        delete from risk_rule_config where id = #{id}
+    </delete>
+
+    <delete id="deleteRiskRuleConfigByIds" parameterType="Long">
+        delete from risk_rule_config where id in
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
