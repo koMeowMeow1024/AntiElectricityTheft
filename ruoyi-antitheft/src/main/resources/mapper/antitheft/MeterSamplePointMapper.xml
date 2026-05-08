@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ruoyi.antitheft.mapper.MeterSamplePointMapper">
+
+    <!-- ================= resultMap ================= -->
+    <resultMap id="MeterSamplePointResult" type="com.ruoyi.antitheft.domain.MeterSamplePoint">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="meterId" column="meter_id"/>
+        <result property="sampleDate" column="sample_date"/>
+        <result property="pointIndex" column="point_index"/>
+        <result property="collectTime" column="collect_time"/>
+        <result property="voltage" column="voltage"/>
+        <result property="liveCurrent" column="live_current"/>
+        <result property="neutralCurrent" column="neutral_current"/>
+        <result property="ua" column="ua"/>
+        <result property="ub" column="ub"/>
+        <result property="uc" column="uc"/>
+        <result property="ia" column="ia"/>
+        <result property="ib" column="ib"/>
+        <result property="ic" column="ic"/>
+        <result property="activeEnergy" column="active_energy"/>
+        <result property="reverseEnergy" column="reverse_energy"/>
+        <result property="totalActiveEnergy" column="total_active_energy"/>
+        <result property="totalReverseEnergy" column="total_reverse_energy"/>
+        <result property="activePower" column="active_power"/>
+        <result property="reactivePower" column="reactive_power"/>
+        <result property="apparentPower" column="apparent_power"/>
+        <result property="powerFactor" column="power_factor"/>
+        <result property="powerFactorA" column="power_factor_a"/>
+        <result property="powerFactorB" column="power_factor_b"/>
+        <result property="powerFactorC" column="power_factor_c"/>
+        <result property="lineLossRate" column="line_loss_rate"/>
+        <result property="meterOnline" column="meter_online"/>
+        <result property="dataQuality" column="data_quality"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <!-- ================= SQL片段 ================= -->
+    <sql id="selectMeterSamplePointVo">
+        SELECT
+            id, user_id, meter_id, sample_date, point_index, collect_time,
+            voltage, live_current, neutral_current,
+            ua, ub, uc, ia, ib, ic,
+            active_energy, reverse_energy,
+            total_active_energy, total_reverse_energy,
+            active_power, reactive_power, apparent_power,
+            power_factor, power_factor_a, power_factor_b, power_factor_c,
+            line_loss_rate, meter_online, data_quality, create_time
+        FROM meter_sample_point
+    </sql>
+
+    <!-- ================= 查询 ================= -->
+    <select id="selectMeterSamplePointById" resultMap="MeterSamplePointResult">
+        <include refid="selectMeterSamplePointVo"/>
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectMeterSamplePointList" resultMap="MeterSamplePointResult">
+        <include refid="selectMeterSamplePointVo"/>
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="meterId != null">
+                AND meter_id = #{meterId}
+            </if>
+            <if test="sampleDate != null">
+                AND sample_date = #{sampleDate}
+            </if>
+            <if test="dataQuality != null and dataQuality != ''">
+                AND data_quality = #{dataQuality}
+            </if>
+            <if test="meterOnline != null">
+                AND meter_online = #{meterOnline}
+            </if>
+        </where>
+        ORDER BY collect_time DESC
+    </select>
+
+    <select id="selectByMeterDatePoint" resultMap="MeterSamplePointResult">
+        SELECT *
+        FROM meter_sample_point
+        WHERE meter_id = #{meterId}
+          AND sample_date = #{sampleDate}
+          AND point_index = #{pointIndex}
+    </select>
+
+    <!-- ================= 新增 ================= -->
+    <insert id="insertMeterSamplePoint" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO meter_sample_point (
+            user_id, meter_id, sample_date, point_index, collect_time,
+            voltage, live_current, neutral_current,
+            ua, ub, uc, ia, ib, ic,
+            active_energy, reverse_energy,
+            total_active_energy, total_reverse_energy,
+            active_power, reactive_power, apparent_power,
+            power_factor, power_factor_a, power_factor_b, power_factor_c,
+            line_loss_rate, meter_online, data_quality
+        ) VALUES (
+                     #{userId}, #{meterId}, #{sampleDate}, #{pointIndex}, #{collectTime},
+                     #{voltage}, #{liveCurrent}, #{neutralCurrent},
+                     #{ua}, #{ub}, #{uc}, #{ia}, #{ib}, #{ic},
+                     #{activeEnergy}, #{reverseEnergy},
+                     #{totalActiveEnergy}, #{totalReverseEnergy},
+                     #{activePower}, #{reactivePower}, #{apparentPower},
+                     #{powerFactor}, #{powerFactorA}, #{powerFactorB}, #{powerFactorC},
+                     #{lineLossRate}, #{meterOnline}, #{dataQuality}
+                 )
+    </insert>
+
+    <!-- ================= 修改 ================= -->
+    <update id="updateMeterSamplePoint">
+        UPDATE meter_sample_point
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="meterId != null">meter_id = #{meterId},</if>
+            <if test="sampleDate != null">sample_date = #{sampleDate},</if>
+            <if test="pointIndex != null">point_index = #{pointIndex},</if>
+            <if test="collectTime != null">collect_time = #{collectTime},</if>
+
+            <if test="voltage != null">voltage = #{voltage},</if>
+            <if test="liveCurrent != null">live_current = #{liveCurrent},</if>
+            <if test="neutralCurrent != null">neutral_current = #{neutralCurrent},</if>
+
+            <if test="ua != null">ua = #{ua},</if>
+            <if test="ub != null">ub = #{ub},</if>
+            <if test="uc != null">uc = #{uc},</if>
+            <if test="ia != null">ia = #{ia},</if>
+            <if test="ib != null">ib = #{ib},</if>
+            <if test="ic != null">ic = #{ic},</if>
+
+            <if test="activeEnergy != null">active_energy = #{activeEnergy},</if>
+            <if test="reverseEnergy != null">reverse_energy = #{reverseEnergy},</if>
+            <if test="totalActiveEnergy != null">total_active_energy = #{totalActiveEnergy},</if>
+            <if test="totalReverseEnergy != null">total_reverse_energy = #{totalReverseEnergy},</if>
+
+            <if test="activePower != null">active_power = #{activePower},</if>
+            <if test="reactivePower != null">reactive_power = #{reactivePower},</if>
+            <if test="apparentPower != null">apparent_power = #{apparentPower},</if>
+
+            <if test="powerFactor != null">power_factor = #{powerFactor},</if>
+            <if test="powerFactorA != null">power_factor_a = #{powerFactorA},</if>
+            <if test="powerFactorB != null">power_factor_b = #{powerFactorB},</if>
+            <if test="powerFactorC != null">power_factor_c = #{powerFactorC},</if>
+
+            <if test="lineLossRate != null">line_loss_rate = #{lineLossRate},</if>
+            <if test="meterOnline != null">meter_online = #{meterOnline},</if>
+            <if test="dataQuality != null">data_quality = #{dataQuality},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- ================= 删除 ================= -->
+    <delete id="deleteMeterSamplePointById">
+        DELETE FROM meter_sample_point WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteMeterSamplePointByIds">
+        DELETE FROM meter_sample_point WHERE id IN
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
