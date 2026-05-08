@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.antitheft.mapper.MeterInfoMapper">
+
+    <resultMap type="com.ruoyi.antitheft.domain.MeterInfo" id="MeterInfoResult">
+        <id     property="id"              column="id" />
+        <result property="userId"          column="user_id" />
+        <result property="meterNo"         column="meter_no" />
+        <result property="meterType"       column="meter_type" />
+        <result property="wiringType"      column="wiring_type" />
+        <result property="ratedVoltage"    column="rated_voltage" />
+        <result property="ratedCurrent"    column="rated_current" />
+        <result property="startCurrent"    column="start_current" />
+        <result property="ctRatio"         column="ct_ratio" />
+        <result property="ptRatio"         column="pt_ratio" />
+        <result property="meterRatio"      column="meter_ratio" />
+        <result property="installAddress"  column="install_address" />
+        <result property="installTime"     column="install_time" />
+        <result property="status"          column="status" />
+        <result property="createTime"      column="create_time" />
+        <result property="updateTime"      column="update_time" />
+    </resultMap>
+
+    <!-- 字段列表 -->
+    <sql id="meterInfoColumns">
+        id, user_id, meter_no, meter_type, wiring_type,
+        rated_voltage, rated_current, start_current,
+        ct_ratio, pt_ratio, meter_ratio,
+        install_address, install_time,
+        status, create_time, update_time
+    </sql>
+
+    <!-- 查询列表 -->
+    <select id="selectMeterInfoList" resultMap="MeterInfoResult">
+        SELECT <include refid="meterInfoColumns"/>
+        FROM meter_info
+        <where>
+            <if test="userId != null">AND user_id = #{userId}</if>
+            <if test="meterNo != null and meterNo != ''">AND meter_no LIKE CONCAT('%', #{meterNo}, '%')</if>
+            <if test="meterType != null and meterType != ''">AND meter_type = #{meterType}</if>
+            <if test="wiringType != null and wiringType != ''">AND wiring_type = #{wiringType}</if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="selectMeterInfoById" resultMap="MeterInfoResult">
+        SELECT <include refid="meterInfoColumns"/>
+        FROM meter_info
+        WHERE id = #{id}
+    </select>
+
+    <!-- 新增 -->
+    <insert id="insertMeterInfo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO meter_info (
+            user_id, meter_no, meter_type, wiring_type,
+            rated_voltage, rated_current, start_current,
+            ct_ratio, pt_ratio, meter_ratio,
+            install_address, install_time, status
+        ) VALUES (
+                     #{userId}, #{meterNo}, #{meterType}, #{wiringType},
+                     #{ratedVoltage}, #{ratedCurrent}, #{startCurrent},
+                     #{ctRatio}, #{ptRatio}, #{meterRatio},
+                     #{installAddress}, #{installTime}, #{status}
+                 )
+    </insert>
+
+    <!-- 修改 -->
+    <update id="updateMeterInfo">
+        UPDATE meter_info
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="meterNo != null and meterNo != ''">meter_no = #{meterNo},</if>
+            <if test="meterType != null and meterType != ''">meter_type = #{meterType},</if>
+            <if test="wiringType != null">wiring_type = #{wiringType},</if>
+            <if test="ratedVoltage != null">rated_voltage = #{ratedVoltage},</if>
+            <if test="ratedCurrent != null">rated_current = #{ratedCurrent},</if>
+            <if test="startCurrent != null">start_current = #{startCurrent},</if>
+            <if test="ctRatio != null">ct_ratio = #{ctRatio},</if>
+            <if test="ptRatio != null">pt_ratio = #{ptRatio},</if>
+            <if test="meterRatio != null">meter_ratio = #{meterRatio},</if>
+            <if test="installAddress != null">install_address = #{installAddress},</if>
+            <if test="installTime != null">install_time = #{installTime},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 批量删除 -->
+    <delete id="deleteMeterInfoByIds">
+        DELETE FROM meter_info
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 校验电表编号唯一 -->
+    <select id="checkMeterNoUnique" resultMap="MeterInfoResult">
+        SELECT <include refid="meterInfoColumns"/>
+        FROM meter_info
+        WHERE meter_no = #{meterNo}
+        <if test="id != null">AND id != #{id}</if>
+    </select>
+
+</mapper>
