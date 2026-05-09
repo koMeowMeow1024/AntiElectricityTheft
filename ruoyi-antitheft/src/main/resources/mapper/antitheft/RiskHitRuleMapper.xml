@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.antitheft.mapper.RiskHitRuleMapper">
+
+    <resultMap type="com.ruoyi.antitheft.domain.RiskHitRule" id="RiskHitRuleResult">
+        <result property="id"            column="id"           />
+        <result property="resultId"      column="result_id"    />
+        <result property="userId"        column="user_id"      />
+        <result property="meterId"       column="meter_id"     />
+        <result property="ruleCode"      column="rule_code"    />
+        <result property="ruleName"      column="rule_name"    />
+        <result property="ruleCategory"  column="rule_category"/>
+        <result property="ruleScore"     column="rule_score"   />
+        <result property="hitReason"     column="hit_reason"   />
+        <result property="actualValue"   column="actual_value" />
+        <result property="thresholdValue" column="threshold_value"/>
+        <result property="sampleDate"    column="sample_date"  />
+        <result property="pointIndex"    column="point_index"  />
+        <result property="createTime"    column="create_time"  />
+    </resultMap>
+
+    <sql id="selectRiskHitRuleVo">
+        select id, result_id, user_id, meter_id, rule_code, rule_name, rule_category,
+               rule_score, hit_reason, actual_value, threshold_value, sample_date,
+               point_index, create_time
+        from risk_hit_rule
+    </sql>
+
+    <select id="selectRiskHitRuleList" parameterType="com.ruoyi.antitheft.domain.RiskHitRule" resultMap="RiskHitRuleResult">
+        <include refid="selectRiskHitRuleVo"/>
+        <where>
+            <if test="resultId != null"> and result_id = #{resultId}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="meterId != null"> and meter_id = #{meterId}</if>
+            <if test="ruleCode != null and ruleCode != ''"> and rule_code = #{ruleCode}</if>
+            <if test="ruleName != null and ruleName != ''"> and rule_name like concat('%', #{ruleName}, '%')</if>
+            <if test="ruleCategory != null and ruleCategory != ''"> and rule_category = #{ruleCategory}</if>
+            <if test="ruleScore != null"> and rule_score = #{ruleScore}</if>
+            <if test="sampleDate != null"> and sample_date = #{sampleDate}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectRiskHitRuleById" parameterType="Long" resultMap="RiskHitRuleResult">
+        <include refid="selectRiskHitRuleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertRiskHitRule" parameterType="com.ruoyi.antitheft.domain.RiskHitRule" useGeneratedKeys="true" keyProperty="id">
+        insert into risk_hit_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="resultId != null">result_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="meterId != null">meter_id,</if>
+            <if test="ruleCode != null">rule_code,</if>
+            <if test="ruleName != null">rule_name,</if>
+            <if test="ruleCategory != null">rule_category,</if>
+            <if test="ruleScore != null">rule_score,</if>
+            <if test="hitReason != null">hit_reason,</if>
+            <if test="actualValue != null">actual_value,</if>
+            <if test="thresholdValue != null">threshold_value,</if>
+            <if test="sampleDate != null">sample_date,</if>
+            <if test="pointIndex != null">point_index,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="resultId != null">#{resultId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="meterId != null">#{meterId},</if>
+            <if test="ruleCode != null">#{ruleCode},</if>
+            <if test="ruleName != null">#{ruleName},</if>
+            <if test="ruleCategory != null">#{ruleCategory},</if>
+            <if test="ruleScore != null">#{ruleScore},</if>
+            <if test="hitReason != null">#{hitReason},</if>
+            <if test="actualValue != null">#{actualValue},</if>
+            <if test="thresholdValue != null">#{thresholdValue},</if>
+            <if test="sampleDate != null">#{sampleDate},</if>
+            <if test="pointIndex != null">#{pointIndex},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateRiskHitRule" parameterType="com.ruoyi.antitheft.domain.RiskHitRule">
+        update risk_hit_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="resultId != null">result_id = #{resultId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="meterId != null">meter_id = #{meterId},</if>
+            <if test="ruleCode != null">rule_code = #{ruleCode},</if>
+            <if test="ruleName != null">rule_name = #{ruleName},</if>
+            <if test="ruleCategory != null">rule_category = #{ruleCategory},</if>
+            <if test="ruleScore != null">rule_score = #{ruleScore},</if>
+            <if test="hitReason != null">hit_reason = #{hitReason},</if>
+            <if test="actualValue != null">actual_value = #{actualValue},</if>
+            <if test="thresholdValue != null">threshold_value = #{thresholdValue},</if>
+            <if test="sampleDate != null">sample_date = #{sampleDate},</if>
+            <if test="pointIndex != null">point_index = #{pointIndex},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRiskHitRuleById" parameterType="Long">
+        delete from risk_hit_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteRiskHitRuleByIds" parameterType="String">
+        delete from risk_hit_rule where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
