@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.antitheft;
+package com.ruoyi.antitheft.controller;
 
 import com.ruoyi.antitheft.domain.RiskRuleConfig;
 import com.ruoyi.antitheft.service.IRiskRuleConfigService;
