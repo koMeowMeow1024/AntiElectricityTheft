@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.antitheft.mapper.MeterEventRecord">
+    <resultMap id="MeterSamplePointResult" type="com.ruoyi.antitheft.domain.MeterEventRecord">
+    <id property="id" column="id"/>
+    <result property="userId" column="user_id"/>
+        <result property="meterId" column="meter_id"/>
+        <result property="eventType" column="event_type"/>
+        <result property="eventName" column="event_name"/>
+        <result property="eventStartTime" column="event_start_time"/>
+        <result property="eventEndTime" column="event_end_time"/>
+        <result property="durationSeconds" column="duration_seconds"/>
+        <result property="phase" column="phase"/>
+        <result property="statusWord" column="status_word"/>
+        <result property="eventSource" column="event_source"/>
+        <result property="sampleDate" column="sample_date"/>
+        <result property="pointIndex" column="point_index"/>
+        <result property="isActive" column="is_active"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+
+    </resultMap>
+<!-- SQL字段列表片段-->
+    <sql id="selectMeterEventRecordVo">
+        SELECT
+        id,user_id,meter_id,event_type,event_name,event_start_time,event_end_time,
+        duration_seconds,phase,status_word,event_source,sample_date,point_index,
+        is_active,create_time,update_time
+        FROM meter_event_record
+    </sql>
+<!-- 查询-->
+<!-- id查询-->
+    <select id="selectMeterEventRecordById" resultMap="MeterEventRecordResult">
+        <include refid="selectMeterEventRecordVo"/>
+        WHERE id = #{id}
+    </select>
+<!--查询列表-->
+    <select id="selectMeterEventRecordList" resultMap="MeterEventRecordResult">
+        <include refid="selectMeterEventRecordVo"/>
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="meterId != null">
+                AND meter_id = #{meterId}
+            </if>
+            <if test="eventType != null and eventType != ''">
+                AND event_type = #{eventType}
+            </if>
+            <if test="eventName != null and eventName != ''">
+                AND event_name = #{eventName}
+            </if>
+            <if test="sampleDate != null">
+                AND sample_date = #{sampleDate}
+            </if>
+            <if test="pointIndex != null">
+                AND point_index = #{pointIndex}
+            </if>
+            <if test="isActive != null">
+                AND is_active = #{isActive}
+            </if>
+            <if test="eventStartTime != null">
+                AND event_start_time >= #{eventStartTime}
+            </if>
+            <if test="eventEndTime != null">
+                AND event_end_time &lt;= #{eventEndTime}
+            </if>
+        </where>
+        ORDER BY event_start_time DESC, id DESC
+    </select>
+
+    <!-- 根据电表、日期、采集点查询事件记录（类似MeterSamplePointMapper中的selectByMeterDatePoint） -->
+    <select id="selectByMeterDatePoint" resultMap="MeterEventRecordResult">
+        <include refid="selectMeterEventRecordVo"/>
+        WHERE meter_id = #{meterId}
+        AND sample_date = #{sampleDate}
+        AND point_index = #{pointIndex}
+        ORDER BY event_start_time ASC
+    </select>
+
+    <!-- ================= 新增 ================= -->
+    <insert id="insertMeterEventRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO meter_event_record (
+        user_id, meter_id, event_type, event_name,
+        event_start_time, event_end_time, duration_seconds,
+        phase, status_word, event_source,
+        sample_date, point_index, is_active,
+        create_time, update_time
+        ) VALUES (
+        #{userId}, #{meterId}, #{eventType}, #{eventName},
+        #{eventStartTime}, #{eventEndTime}, #{durationSeconds},
+        #{phase}, #{statusWord}, #{eventSource},
+        #{sampleDate}, #{pointIndex}, #{isActive},
+        #{createTime}, #{updateTime}
+        )
+    </insert>
+
+    <!-- ================= 修改 ================= -->
+    <update id="updateMeterEventRecord">
+        UPDATE meter_event_record
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="meterId != null">meter_id = #{meterId},</if>
+            <if test="eventType != null">event_type = #{eventType},</if>
+            <if test="eventName != null">event_name = #{eventName},</if>
+            <if test="eventStartTime != null">event_start_time = #{eventStartTime},</if>
+            <if test="eventEndTime != null">event_end_time = #{eventEndTime},</if>
+            <if test="durationSeconds != null">duration_seconds = #{durationSeconds},</if>
+            <if test="phase != null">phase = #{phase},</if>
+            <if test="statusWord != null">status_word = #{statusWord},</if>
+            <if test="eventSource != null">event_source = #{eventSource},</if>
+            <if test="sampleDate != null">sample_date = #{sampleDate},</if>
+            <if test="pointIndex != null">point_index = #{pointIndex},</if>
+            <if test="isActive != null">is_active = #{isActive},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- ================= 删除 ================= -->
+    <delete id="deleteMeterEventRecordById">
+        DELETE FROM meter_event_record WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteMeterEventRecordByIds">
+        DELETE FROM meter_event_record WHERE id IN
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
