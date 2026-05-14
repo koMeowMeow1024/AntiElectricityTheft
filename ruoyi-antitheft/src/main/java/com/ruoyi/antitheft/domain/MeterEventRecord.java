@@ -79,5 +79,4 @@ public class MeterEventRecord extends BaseEntity{
     //更新时间
     @Excel(name = "事件来源")
     private LocalDateTime update_time;
-//电风扇都给你大V就打开时v啊数据开发SDKv你的金额可热
 }
