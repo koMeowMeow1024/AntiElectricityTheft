@@ -79,4 +79,32 @@ public class MeterEventRecord extends BaseEntity{
     //更新时间
     @Excel(name = "事件来源")
     private LocalDateTime update_time;
+
+
+    private Integer pointIndex;
+    private String sampleDate;
+    private Long meterId;
+    private String eventType;
+    private String eventStartTime;
+    public Integer getPointIndex() {
+
+        return pointIndex;
+    }
+
+    public String getSampleDate() {
+        return sampleDate;
+    }
+
+    public Long getMeterId() {
+        return meterId;
+    }
+
+    public String getEventType() {
+        return eventType;
+    }
+
+    public String getEventStartTime() {
+        return eventStartTime;
+    }
+
 }
