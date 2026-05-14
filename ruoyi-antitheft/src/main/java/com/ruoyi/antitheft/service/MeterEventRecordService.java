@@ -7,7 +7,7 @@ import java.util.List;
  * 电表事件记录 Service 接口
  *
  */
-interface IMeterEventRecordService {
+public interface IMeterEventRecordService {
 
     /**
      * 查询电表事件记录列表
