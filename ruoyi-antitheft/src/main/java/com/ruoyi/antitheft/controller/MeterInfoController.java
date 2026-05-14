@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.antitheft;
+package com.ruoyi.antitheft.controller;
 
 import com.ruoyi.antitheft.domain.MeterInfo;
 import com.ruoyi.antitheft.service.IMeterInfoService;
