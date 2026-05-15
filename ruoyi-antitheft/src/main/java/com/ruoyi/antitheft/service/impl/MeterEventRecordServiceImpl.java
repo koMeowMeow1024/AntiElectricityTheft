@@ -14,7 +14,7 @@ import java.util.List;
 
  */
 @Service
-class MeterEventRecordServiceImpl implements IMeterEventRecordService {
+public class MeterEventRecordServiceImpl implements IMeterEventRecordService {
 
     @Autowired
     private MeterEventRecordMapper meterEventRecordMapper;
