@@ -63,7 +63,7 @@ public class B006Rule extends AbstractRule {
         // 5. 判断是否命中
         if (qualifiedCount >= minQualifiedPoints) {
             return hit(ruleConfig,
-                    String.format("最近%d个采样点中%d个点功率因数异常(阈值%d个)，正向有功电量>%.2fkWh且功率因数在(%.2f, %.2f)区间外",
+                    String.format("最近%d个采样点中%d个点功率因数异常(阈值%d个)，正向有功电量>%.2fkWh且功率因数在(%.2f, %.2f)区间内",
                             recentPointsCount, qualifiedCount, minQualifiedPoints,
                             minActiveEnergy, minPowerFactor, maxPowerFactor),
                     String.format("异常点数=%d/%d", qualifiedCount, recentPointsCount),

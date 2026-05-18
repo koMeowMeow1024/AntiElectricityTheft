@@ -16,7 +16,7 @@ import java.util.Map;
  * 判断条件：最近4个采样点中，至少3个点满足：
  *   ① 三相平均电压 > 180V
  *   ② 电压不平衡率 > 15%
- * 电压不平衡率 = (最大相电压 - 平均电压) / 平均电压
+ * 电压不平衡率 = max(|某相电压 - 平均电压|) / 平均电压
  */
 
 @Component
@@ -109,11 +109,14 @@ public class B003Rule extends AbstractRule {
             return false;
         }
 
-        // 找最大相电压
-        double maxVoltage = Math.max(uaVal, Math.max(ubVal, ucVal));
+        // 计算每相电压与平均电压的偏差绝对值，取最大值
+        double maxDeviation = Math.max(
+                Math.abs(uaVal - avgVoltage),
+                Math.max(Math.abs(ubVal - avgVoltage), Math.abs(ucVal - avgVoltage))
+        );
 
-        // 计算电压不平衡率 = (最大相电压 - 平均电压) / 平均电压
-        double unbalanceRate = (maxVoltage - avgVoltage) / avgVoltage;
+        // 计算电压不平衡率 = max(|某相电压 - 平均电压|) / 平均电压
+        double unbalanceRate = maxDeviation / avgVoltage;
 
         // 条件②：不平衡率 > 阈值
         return unbalanceRate > maxUnbalanceRate;
