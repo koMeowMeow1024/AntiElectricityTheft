@@ -1,5 +1,6 @@
 package com.ruoyi.antitheft.domain;
 
+import com.ruoyi.antitheft.enums.MeterEventEnum;
 import com.ruoyi.common.core.domain.BaseEntity;
 import com.ruoyi.common.annotation.Excel;
 import lombok.AllArgsConstructor;
@@ -101,6 +102,10 @@ public class MeterEventRecord extends BaseEntity{
 
     public String getEventType() {
         return eventType;
+    }
+    // 返回枚举类型
+    public MeterEventEnum getEventTypeEnum(){
+        return MeterEventEnum.fromName(event_type);
     }
 
     public String getEventStartTime() {
