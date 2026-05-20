@@ -82,4 +82,6 @@ public class UserInfo extends BaseEntity {
    /** 状态：1正常 0停用 */
    @Excel(name = "状态", readConverterExp = "1=正常,0=停用")
    private Integer status;
+    private BigDecimal ratedCurrent ;
 }
+
