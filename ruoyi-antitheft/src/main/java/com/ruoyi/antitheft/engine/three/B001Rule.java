@@ -88,7 +88,7 @@ public class B001Rule extends AbstractRule {
                     String.format("三相电流异常：%s=%.3fA（<%.3fA），另两相均大于额定电流%.0f%%（%.3fA）",
                             conditionDesc,
                             condition1 ? ia.doubleValue() : (condition2 ? ib.doubleValue() : ic.doubleValue()),
-                            zeroLimit,
+                             zeroLimit,
                             ratedPercent * 100,
                             ratedPercentValue.doubleValue()),
                     String.format("Ia=%.3fA, Ib=%.3fA, Ic=%.3fA | 额定电流=%.3fA",
