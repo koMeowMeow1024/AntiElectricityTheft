@@ -79,7 +79,7 @@ public class B001Rule extends AbstractRule {
 
         boolean condition3 = ic.compareTo(zeroLimit) < 0
                 && ia.compareTo(ratedPercentValue) > 0
-                && ib.compareTo(ratedPercentValue) > 0;
+                && ib.compareTo(ratedPercentValue) >
 
         // 7. 命中则返回详细信息
         if (condition1 || condition2 || condition3) {
