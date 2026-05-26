@@ -20,7 +20,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("B014 营业时间用电异常偏低规则测试")
+@DisplayName("B001 营业时间用电异常偏低规则测试")
 class B001RuleTest {
 
     private B014Rule rule;
