@@ -174,4 +174,12 @@ public class RuleHitDetailDTO {
      *   - 前端展示分析日期
      */
     private Date sampleDate;
+
+    public String getDetail() {
+        StringBuilder sb = new StringBuilder();
+        if (hitReason != null) sb.append("原因: ").append(hitReason).append("; ");
+        if (actualValue != null) sb.append("实际值: ").append(actualValue).append("; ");
+        if (thresholdValue != null) sb.append("阈值: ").append(thresholdValue);
+        return sb.toString();
+    }
 }
